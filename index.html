@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribute to Nelson Mandela</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(44, 62, 80, 0.9));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.3em;
+            font-style: italic;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        main {
+            max-width: 900px;
+            margin: -30px auto 40px;
+            padding: 40px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            position: relative;
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        .image-container {
+            position: relative;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        img {
+            max-width: 300px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin: 30px 0 15px;
+            font-size: 2em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+            position: relative;
+            transition: text-shadow 0.3s ease;
+        }
+
+        h2:hover {
+            text-shadow: 0 0 10px #667eea, 0 0 20px #764ba2;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 15px;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        p {
+            margin: 15px 0;
+            font-size: 1.1em;
+            color: #555;
+            text-align: justify;
+        }
+
+        ul {
+            list-style-type: none; 
+            margin: 20px 0;
+            padding: 0 0 0 40px;
+        }
+
+        ul li {
+            margin: 12px 0;
+            font-size: 1.05em;
+            color: #555;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: -20px;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border-left: 5px solid #667eea;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            font-style: italic;
+            color: #444;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.2);
+            animation: pulseGlow 3s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(102,126,234,0.3); }
+            50% { box-shadow: 0 0 25px rgba(118,75,162,0.5); }
+        }
+
+        .cta-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        footer {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(44, 62, 80, 0.9));
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 0;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 5px 0;
+        }
+
+        .timeline {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            main {
+                margin: -20px 20px 30px;
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Nelson Mandela</h1>
+        <p>"Education is the most powerful weapon which you can use to change the world."</p>
+    </header>
+
+    <main>
+        <div class="image-container">
+            <img src="assets/nelson_mandelabk.jpg"
+                alt="Nelson Mandela - Nobel Peace Prize Laureate">
+        </div>
+
+        <h2>About Nelson Mandela</h2>
+        <p>Nelson Mandela (1918–2013) was a South African anti-apartheid revolutionary, political leader, and
+            philanthropist who became a global icon of resistance and reconciliation. He served as South Africa's first
+            black president from 1994 to 1999, leading the country through a remarkable transition from apartheid to
+            democracy.</p>
+
+        <div class="quote-box">
+            "I learned that courage was not the absence of fear, but the triumph over it. The brave man is not he who
+            does not feel afraid, but he who conquers that fear."
+        </div>
+
+        <h2>Major Achievements</h2>
+        <ul>
+            <li>Led the African National Congress (ANC) in the struggle against apartheid</li>
+            <li>Endured 27 years of imprisonment on Robben Island with unwavering resolve</li>
+            <li>Won the Nobel Peace Prize in 1993 alongside F.W. de Klerk</li>
+            <li>Became South Africa's first democratically elected president in 1994</li>
+            <li>Established the Truth and Reconciliation Commission to heal the nation</li>
+            <li>Founded the Nelson Mandela Foundation to promote social justice</li>
+        </ul>
+
+        <h2>Life Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-year">1918</span>
+                <p>Born in Mvezo, Eastern Cape, South Africa</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">1944</span>
+                <p>Joined the African National Congress (ANC)</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">1964</span>
+                <p>Sentenced to life imprisonment</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">1990</span>
+                <p>Released from prison after 27 years</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">1994</span>
+                <p>Elected as South Africa's first black president</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-year">2013</span>
+                <p>Passed away, leaving an enduring legacy</p>
+            </div>
+        </div>
+
+        <h2>Enduring Legacy</h2>
+        <p>Mandela is remembered globally as a symbol of freedom, justice, and equality. His philosophy of forgiveness
+            and reconciliation transformed a nation torn apart by racial segregation. His leadership demonstrated that
+            peace and understanding can overcome even the deepest divisions.</p>
+
+        <p>His influence extends far beyond South Africa, inspiring civil rights movements, democratic transitions, and
+            peace initiatives worldwide. International Mandela Day (July 18) encourages people to dedicate time to
+            serving their communities, continuing his lifelong commitment to service.</p>
+
+        <a href="https://en.wikipedia.org/wiki/Nelson_Mandela" target="_blank" class="cta-link">
+            Learn More About Mandela →
+        </a>
+    </main>
+
+    <footer>
+        <p><strong>Created by Mavine Naaman</strong></p>
+        <p>Zetech BSD 313 Internet Programming | 2025</p>
+        <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">
+            "What counts in life is not the mere fact that we have lived. It is what difference we have made to the
+            lives of others."
+        </p>
+    </footer>
+</body>
+
+</html>
